@@ -2,7 +2,7 @@ import { Types } from 'mongoose';
 import cardModel from './card.model';
 import { Card } from './card.types';
 
-export class CardService {
+class CardService {
   static async create(data: Card) {
     return cardModel.create(data);
   }
@@ -23,7 +23,7 @@ export class CardService {
     return cardModel.findByIdAndUpdate(
       cardId,
       { $addToSet: { likes: userId } },
-      { new: true }
+      { new: true },
     );
   }
 
@@ -31,7 +31,9 @@ export class CardService {
     return cardModel.findByIdAndUpdate(
       cardId,
       { $pull: { likes: userId } },
-      { new: true }
+      { new: true },
     );
   }
 }
+
+export default CardService;

@@ -1,5 +1,4 @@
-import { string } from "yup";
-
+import { string } from 'yup';
 
 export const userSchemasData = {
   name: string().min(2).max(30),
@@ -8,31 +7,31 @@ export const userSchemasData = {
 };
 
 export const editSchema = {
-    body: {
-      name: userSchemasData.name,
-      about: userSchemasData.about,
-      avatar: userSchemasData.avatar,
-  
-    },
-  };
+  body: {
+    name: userSchemasData.name,
+    about: userSchemasData.about,
+    avatar: userSchemasData.avatar,
 
-  export const createSchema = {
-    body: {
-      name: userSchemasData.name.required(),
-      about: userSchemasData.about.required(),
-      avatar: userSchemasData.avatar.required(),
-  
-    },
-  };
+  },
+};
 
-  export const getUserByIdSchema = {
-    params: {
-      userId: string().required(),
-    },
-  };
+export const createSchema = {
+  body: {
+    name: userSchemasData.name.required(),
+    about: userSchemasData.about.required(),
+    avatar: userSchemasData.avatar.required(),
 
-  export const editUserAvatarSchema = {
-    body: {
-      avatar: userSchemasData.avatar.required(),
-    },
-  };
+  },
+};
+
+export const getUserByIdSchema = {
+  params: {
+    userId: string().required(),
+  },
+};
+
+export const editUserAvatarSchema = {
+  body: {
+    avatar: userSchemasData.avatar.required(),
+  },
+};

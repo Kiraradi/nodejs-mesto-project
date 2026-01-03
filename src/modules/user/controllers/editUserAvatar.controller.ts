@@ -1,36 +1,38 @@
 import { Request, Response, NextFunction } from 'express';
-import { User as UserType } from '../user.types';
-import { UserService } from '../user.service';
 import ApiError from 'src/core/errors/ApiError';
+import { User as UserType } from '../user.types';
+import UserService from '../user.service';
 
-
-
-export const editUserAvatar = async (req: Request<unknown, unknown, UserType['avatar']>, res: Response, next: NextFunction) => {
+const editUserAvatar = async (
+  req: Request<unknown, unknown, UserType['avatar']>,
+  res: Response,
+  next: NextFunction,
+) => {
   try {
     const userId = req.user?._id;
-    const newAvatar = req.body
-  
+    const newAvatar = req.body;
+
     if (!userId) {
-      return next(ApiError.notFound('User not found'));
+      throw ApiError.notFound('User not found');
     }
 
-    const user = await UserService.findById(userId).then((user) => user?.toObject());
+    const user = await UserService.findById(userId).then((userItem) => userItem?.toObject());
 
     if (!user) {
-      return next(ApiError.notFound('User not found'));
+      throw ApiError.notFound('User not found');
     }
 
     const newUser = {
       ...user,
-      avatar: newAvatar
-    }
-    user._id
-  
-    const updatedUser = await UserService.editById(userId, newUser);
-  
-    res.status(201).send(updatedUser);
+      avatar: newAvatar,
+    };
 
+    const updatedUser = await UserService.editById(userId, newUser);
+
+    res.status(201).send(updatedUser);
   } catch (err) {
     next(err);
   }
 };
+
+export default editUserAvatar;

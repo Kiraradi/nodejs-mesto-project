@@ -29,10 +29,10 @@ const cardSchema = new Schema<Card>({
 });
 
 cardSchema.set('toJSON', {
-    transform: (_doc, ret) => {
-      delete ret.__v;
-      return ret;
-    },
-  });
+  transform: (_doc, ret) => {
+    const { __v, ...card } = ret;
+    return card;
+  },
+});
 
 export default cardSchema;

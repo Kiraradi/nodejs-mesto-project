@@ -1,7 +1,6 @@
-import { NextFunction, Request } from "express";
-import * as yup from "yup";
-import { Response } from "express";
-import ApiError from "src/core/errors/ApiError";
+import { NextFunction, Request, Response } from 'express';
+import * as yup from 'yup';
+import ApiError from 'src/core/errors/ApiError';
 
 type ValidationSchemasType =
   | yup.StringSchema
@@ -16,38 +15,36 @@ export type SchemaShape = {
   query?: SchemaItemType;
 };
 
-export const validateRequestBody =
-  (schema: SchemaShape) =>
-  async (
-    req: Request<object>,
-    res: Response<unknown>,
-    next: NextFunction,
-  ) => {
-    try {
-      const customSchema: yup.ObjectShape = {};
+export const validateRequestBody = (schema: SchemaShape) => async (
+  req: Request<object>,
+  res: Response<unknown>,
+  next: NextFunction,
+) => {
+  try {
+    const customSchema: yup.ObjectShape = {};
 
-      for (const key in schema) {
-        if (key) {
-          customSchema[key] = yup
-            .object()
-            .shape(schema[key as keyof typeof schema] as SchemaItemType)
-            .noUnknown(true, "Unknown fields were passed in the request");
-        }
+    Object.entries(schema).forEach(([key, value]) => {
+      if (value) {
+        customSchema[key] = yup
+          .object()
+          .shape(value as SchemaItemType)
+          .noUnknown(true, 'Unknown fields were passed in the request');
       }
+    });
 
-      const shapeTemplate = yup.object().shape(customSchema);
+    const shapeTemplate = yup.object().shape(customSchema);
 
-      await shapeTemplate.validate(
-        req,
+    await shapeTemplate.validate(
+      req,
 
-        { abortEarly: false, strict: false, stripUnknown: false },
-      );
+      { abortEarly: false, strict: false, stripUnknown: false },
+    );
 
-      next();
-    } catch (err) {
-      const yupErr = err as yup.ValidationError;
+    next();
+  } catch (err) {
+    const yupErr = err as yup.ValidationError;
 
-      const error = ApiError.badRequest(yupErr.errors.join("/"));
-      next(error);
-    }
-  };
+    const error = ApiError.badRequest(yupErr.errors.join('/'));
+    next(error);
+  }
+};
