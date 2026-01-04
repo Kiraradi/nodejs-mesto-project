@@ -18,6 +18,17 @@ const userSchema = new Schema<User>({
     type: String,
     required: true,
   },
+
+  email: {
+    type: String,
+    required: true,
+    unique: true,
+  },
+  password: {
+    type: String,
+    select: false,
+    required: true,
+  },
 });
 
 userSchema.set('toJSON', {
