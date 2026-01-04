@@ -21,6 +21,12 @@ export const deleteCard = async (
       throw ApiError.notFound('Card not found');
     }
 
+    const isUserOwner = card?.owner?.toString() === req.user?._id?.toString();
+
+    if (!isUserOwner) {
+      throw new ApiError(401, 'You are not allowed to delete this card');
+    }
+
     await CardService.deleteById(cardId);
 
     res.send({ message: 'Card deleted' });

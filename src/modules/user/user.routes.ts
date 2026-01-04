@@ -1,22 +1,24 @@
 import { Router } from 'express';
 import {
-  createSchema, editSchema, getUserByIdSchema, editUserAvatarSchema,
+  editSchema, getUserByIdSchema, editUserAvatarSchema,
 } from 'src/schemas/userSchemas';
+import authenticateToken from 'src/core/middlewares/authenticateToken';
 import getUsers from './controllers/getUsers.controller';
 import getUserById from './controllers/getUserById.controller';
-import createUser from './controllers/createUser.controller';
 import editUser from './controllers/editUser.controller';
 
 import { validateRequestBody } from '../../core/middlewares/validateRequestBody';
+import getMe from './controllers/getMe.controller';
 
 const userRouter = Router();
 
-userRouter.get('/', getUsers);
-userRouter.post('/create', validateRequestBody(createSchema), createUser);
+userRouter.get('/', authenticateToken, getUsers);
 
-userRouter.get('/:userId', validateRequestBody(getUserByIdSchema), getUserById);
+userRouter.get('/me', authenticateToken, getMe);
 
-userRouter.patch('/me', validateRequestBody(editSchema), editUser);
-userRouter.patch('/me/avatar', validateRequestBody(editUserAvatarSchema), editUser);
+userRouter.get('/:userId', authenticateToken, validateRequestBody(getUserByIdSchema), getUserById);
+
+userRouter.patch('/me', authenticateToken, validateRequestBody(editSchema), editUser);
+userRouter.patch('/me/avatar', authenticateToken, validateRequestBody(editUserAvatarSchema), editUser);
 
 export default userRouter;
