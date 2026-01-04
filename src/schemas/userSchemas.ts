@@ -23,9 +23,9 @@ export const editSchema = {
 
 export const createSchema = {
   body: {
-    name: userSchemasData.name.required(),
-    about: userSchemasData.about.required(),
-    avatar: userSchemasData.avatar.required(),
+    name: userSchemasData.name,
+    about: userSchemasData.about,
+    avatar: userSchemasData.avatar,
     email: userSchemasData.email.required(),
     password: userSchemasData.password.required(),
 
